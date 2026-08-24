@@ -1,0 +1,42 @@
+section,metric,unit,n,p10,med,mean,p90,p99,max,source_script,note
+ws_channel_latency,orderbook_delta,ms,295086,38,39,40.3,42,69,,kb_feedrace_wsmicro.py,local recv minus exchange ts_ms
+ws_channel_latency,trade,ms,27493,38,40,41.1,44,73,,kb_feedrace_wsmicro.py,
+ws_channel_latency,ticker,ms,559,65,80,102.4,137,627,,kb_feedrace_wsmicro.py,coalesced to ~1Hz
+ws_channel_lag,ticker_minus_delta_same_quote_change,ms,514,-307,202,402.4,1484,3223,,kb_feedrace_wsmicro.py,ticker later in 82.3% of matched changes
+ws_latency_by_load,rate_lt50_per_s,ms,1069,,39.4,,45.9,90.5,153.3,scratchpad/wslat.py,no queueing degradation
+ws_latency_by_load,rate_50_200_per_s,ms,15773,,39.0,,42.5,65.8,419.9,scratchpad/wslat.py,
+ws_latency_by_load,rate_200_600_per_s,ms,191246,,39.1,,42.4,80.3,474.8,scratchpad/wslat.py,
+ws_latency_by_load,rate_gt600_per_s,ms,324433,,39.2,,42.6,86.8,299.7,scratchpad/wslat.py,max observed 2249 msg/s
+summary_refresh,markets_single_gap,s,78,10.1,10.2,,12.8,,,kb_feedrace_summary.py,4 markets all 10.1-10.3 median
+summary_refresh,markets_list_gap,s,50,15.3,17.8,,18.1,,,kb_feedrace_summary.py,4 markets 15.3-17.8 median
+summary_refresh,markets_single_hold,s,71,,10.2,,20.2,,,kb_feedrace_summary.py,how long one quote pair persists
+summary_refresh,markets_list_hold,s,49,,17.9,,33.5,,,kb_feedrace_summary.py,
+topofbook,change_gap,ms,24945,1,6,86,90,,,kb_feedrace_worth.py,pooled over 4 markets
+topofbook,change_rate,per_s,4,,13.8,,43.8,,,kb_feedrace_worth.py,2.4-43.8 per market
+topofbook,abs_bid_move_when_it_moves,cents,15693,,0.10,0.36,1.00,1.30,,kb_feedrace_worth.py,21.3% of moves are >=1c
+topofbook,P_change_within_28ms,prob,4,,0.873,,0.894,,,kb_feedrace_worth.py,0.656 on the quiet market
+periodicity_1s,split_half_subsamples_significant,count,9,,,,,,,kb_feedrace_period.py,9 of 9 at p<0.005
+periodicity_1s,trade_controls_null,count,3,,,,,,,kb_feedrace_period.py,p=0.125/0.570/0.370
+periodicity_1s,peak_over_mean_range,ratio,9,1.179,1.201,1.218,1.269,,,kb_feedrace_period.py,null p95 1.047-1.151
+heartbeat,first100ms_update_intensity,ratio_to_mean,1,,1.175,,,,,kb_feedrace_heartbeat.py,size churn
+heartbeat,first100ms_price_displacement,ratio_to_mean,1,,0.944,,,,,kb_feedrace_heartbeat.py,BELOW average: not a repricing window
+heartbeat,cents_per_bid_move_spread_across_bins,cents,20,0.343,0.365,,0.405,,,kb_feedrace_heartbeat.py,flat across all phase bins
+quoter_cadence,same_level_update_gap,s,680702,0.00,0.01,,0.37,7.45,,kb_feedrace_quoters.py,no mode near 10-15s
+quoter_cadence,same_level_update_gap_big_deltas,s,157370,0.00,0.02,,0.56,12.31,,kb_feedrace_quoters.py,deltas >=500 contracts
+quoter_cadence,share_delta_size_exactly_500,pct,754968,,11.36,,,,,kb_feedrace_quoters.py,algorithmic ladder signature
+quoter_cadence,share_delta_size_multiple_of_100,pct,754968,,25.5,,,,,kb_feedrace_quoters.py,
+matching_engine,ts_ms_phase_uniformity_mod_2_5_10ms,ratio,419987,0.983,1.000,,1.007,,,scratchpad/grid.py,no discrete matching cycle
+cdn_edge,distinct_snapshots_per_simultaneous_round,count,25,,2,,3,,,kb_feedrace_edge.py,/markets cached form
+cdn_edge,volume_spread_across_edges,contracts,25,,24691,,,,51952,kb_feedrace_edge.py,
+cdn_edge,age_spread_across_edges,s,25,,7,,,,13,kb_feedrace_edge.py,
+cdn_edge,orderbook_cache_hits_any_pop,count,314,0,0,0,0,0,0,kb_feedrace_edge.py,314/314 Miss across 23 PoPs -> no geographic staleness
+network,tcp_rtt,ms,8,,48,,,,,scratchpad/rtt.py,to CloudFront JFK50-P1
+network,keepalive_orderbook_get,ms,15,,74,,79,,,scratchpad/rtt.py,vs ~215ms with a fresh TLS handshake
+rotation_0415,ws_orderbook_snapshot,ms_from_boundary,1,,-39661,,,,,kb_feedrace.py strikerace,subscribe before the market exists
+rotation_0415,ws_first_orderbook_delta,ms_from_boundary,1,,45,,,,,kb_feedrace.py strikerace,someone quoting 45ms after open
+rotation_0415,ws_first_trade,ms_from_boundary,1,,777,,,,,kb_feedrace.py strikerace,
+rotation_0415,rest_new_orderbook_nonempty,ms_from_boundary,1,,1304,,,,,kb_feedrace.py strikerace,upper bound: ~1.2s poll cycle
+rotation_0415,rest_new_market_floor_strike,ms_from_boundary,1,,6123,,,,,kb_feedrace.py strikerace,summary cache
+rotation_0415,rest_expiring_expiration_value,ms_from_boundary,1,,13828,,,,,kb_feedrace.py strikerace,= next market floor_strike 77026.31
+rotation_0415,rest_list_expiration_value,ms_from_boundary,1,,26078,,,,,kb_feedrace.py strikerace,Age 11 CF Hit; 12.3s behind the single form
+lifecycle_firehose,open_ts_lead_over_announcement,s,215,235,879,,879,,,kb_feedrace_lifecycle_ws.py,market_lifecycle_v2 announces before open

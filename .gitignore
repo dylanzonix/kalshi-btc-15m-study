@@ -1,0 +1,11 @@
+.secrets/
+*.env
+*.pem
+*.key
+data/
+.venv/
+__pycache__/
+*.pyc
+*.parquet
+*.jsonl
+*.gz

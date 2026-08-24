@@ -1,0 +1,10 @@
+family,cells,max_t,p_one_sided,holm_p,expected_max_t_under_null,section
+primary: 8 pooled model tests,8,0.56,0.286,1.0,1.53,multiplicity
+GBM hyper-parameter grid,24,0.67,0.253,1.0,2.04,multiplicity
+tau x model,112,2.15,0.0157,1.0,2.61,multiplicity
+mid-bucket x model,80,1.75,0.0403,1.0,2.5,multiplicity
+P&L cells (net),88,0.62,0.266,1.0,2.53,multiplicity
+ladder model tests,20,0.4,0.345,1.0,1.96,multiplicity
+forward-mid trade cells,6,1.9,0.029,0.174,1.38,multiplicity
+book-imbalance cells (>=50 mkts),28,5.61,1.01e-08,2.82e-07,2.1,multiplicity
+endgame margin cells,20,0.59,0.279,1.0,1.96,multiplicity

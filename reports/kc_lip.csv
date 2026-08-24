@@ -1,0 +1,24 @@
+metric,value,note
+LIP_verified_reward_per_15m_market_usd,20.0,period_reward 200000 centicents; help.kalshi.com/13823851 + CFTC 2025-09-08
+LIP_target_size_contracts,300,each side must rest >=300 for the side to qualify
+LIP_discount_factor,0.5,discount_factor_bps 5000; score halves per tick below reference
+LIP_reference_price_rule,cum>=target/5,walk down from best bid until cumulative>=60 contracts
+LIP_snapshot_cadence,1/sec random-instant,anti-flicker
+LIP_payout_formula,share_of_scores*Reward*(nonexcl/total),"min $1, round down to cent"
+active_LIP_programs_total,2971,237 series; census reports/kc_lip_active_full.json.gz
+commodity15M_series_with_LIP,"KXGOLD15M,KXWTI15M,KXSILVER15M","each 1 program/market, $20, target300"
+crypto15M_LIP,none,KXBTC15M/ETH/SOL carry zero incentive
+commodity_book_median_depth_per_side_contracts,11000-16000,overnight; 20-53x the 300 target -> saturated/contested
+commodity_top_of_book_depth_med,116-373,single best-bid level
+payout_300lot_bestbid_usd_per_market,5.6,live recorded books n=9; ~28% of $20 pot
+payout_per_contract_c,2.0,~$6/300 at 30% capture
+payout_theoretical_max_per_contract_c,6.67,"$20/300 if SOLE LP (impossible, books saturated)"
+AS_pooled_mean_usd_per_market,-20.05,"357 hist markets, static 2-sided quote at open BBO, t=-2.65"
+AS_pooled_median_usd_per_market,-99.0,57% of markets lose
+AS_per_contract_c,-6.68,gold -6.24 silver -4.92 wti -8.88
+AS_split_half,-31.6 / -8.6,"both halves negative, sign stable"
+AS_early_cancel_T2_T5_T10,no help,"AS is whole-window trend, not endgame"
+NET_same_market_direct_usd,-69.1,"n=6 live: LIP +6.4, AS -75.5"
+NET_per_contract_c,-4.68,2c subsidy - 6.68c AS
+hedge_available_retail,no,CME micro futures 24h but $35k>>$300 exposure; ETFs market-hours only; unhedgeable at scale/horizon
+verdict,DEAD,"subsidy < adverse selection at every tick, size, cancel window"

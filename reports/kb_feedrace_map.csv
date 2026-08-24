@@ -1,0 +1,14 @@
+endpoint,cloudfront,cache_control,x_kalshi_cache_hits,live,measured_refresh_s,note
+GET /markets (list),Hit (Age 0-14),"public, max-age=15",yes,NO,15.3,15s CDN TTL stacked on the ~10s app cache
+GET /markets/{ticker},Miss,none,yes,NO,10.3,origin-side app cache; CloudFront Miss is NOT freshness
+GET /markets/{ticker}/orderbook,Miss,none,no,YES,0,live book; 74ms keep-alive RTT from this box
+GET /markets/{ticker}/orderbook?depth=N,Miss,none,no,YES,0,same
+GET /markets/trades,Miss,none,no,YES,0,live tape
+GET /series/{s}/markets/{t}/candlesticks,Miss,none,no,YES,0,exact match to the live book (0.00c median error)
+GET /events/{event},Miss,none,no,YES,0,
+GET /series/{series},Hit,"public, max-age=15",no,n/a,15,pure CDN cache; static metadata
+GET /exchange/status,Hit,"public, max-age=1",n/a,n/a,1,
+WS orderbook_delta,n/a,n/a,n/a,YES,0,39ms median wire latency; flat to 2249 msg/s; zero seq gaps
+WS trade,n/a,n/a,n/a,YES,0,40ms median wire latency
+WS ticker,n/a,n/a,n/a,PARTIAL,~1,coalesced to ~1Hz; +41ms publication latency; 202ms median behind orderbook_delta
+WS market_lifecycle_v2,n/a,n/a,n/a,YES,0,paramless exchange-wide market-creation firehose

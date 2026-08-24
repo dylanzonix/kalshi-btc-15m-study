@@ -1,0 +1,23 @@
+angle,test,subset,metric,value,n,stat,note
+1_tick_taper,spread_by_zone,low_taper_<10c,median_spread_c,0.1,17523,frac_subcent=0.996,DLP quotes 1 tick=0.1c
+1_tick_taper,spread_by_zone,mid_10-90c,median_spread_c,1.0,68885,frac_subcent=0.000,DLP quotes 1 tick=1.0c
+1_tick_taper,spread_by_zone,high_taper_>90c,median_spread_c,0.1,17265,frac_subcent=0.997,DLP quotes 1 tick=0.1c
+1_tick_taper,spread_cliff,at_10c,spread_ratio,10x,,mechanical,transaction-cost cliff 0.1->1.0c crossing 10c
+1_wholecent,excess_winprob_pp,low_taper_YESlongshot,coef,0.352,6430mkts,t=2.86,cubic-controlled market-clustered OLS
+1_wholecent,excess_winprob_pp,high_taper_YESfavorite,coef,-0.272,6430mkts,t=-2.60,symmetric longshot underpricing
+1_wholecent,neighbor_diff_c,7c,excess,0.854,15.4Mct,,strongest 6-8c
+1_wholecent,neighbor_diff_c,8c,excess,1.068,15.2Mct,,
+1_wholecent,harvest_taker_net_c,both_sides_pooled,net,-0.052,216Mct,drift-neutral,gross +0.246 minus fee => negative
+1_wholecent,harvest_taker_net_c,taker_yes,net,0.457,110Mct,bull-drift,cancels vs taker_no
+1_wholecent,harvest_taker_net_c,taker_no,net,-0.580,106Mct,bull-drift,
+2_round_strike,volume_effect,round1000_within10,med_vol,1415872,166,t=0.87_ns,no attention effect
+2_round_strike,volume_effect,other,med_vol,1392984,6361,,identical
+2_round_strike,uprate,round1000_within10,uprate,0.4337,166,placebo_p=0.142,7th pctile of arbitrary phases = noise
+2_round_strike,uprate,other,uprate,0.5010,6361,,
+2_round_strike,underlying_resistance,pos_within_1000_deciles,uprate_range,0.460-0.521,6527,flat,no round-number magnet in BTC
+3_tie_rule,exact_ties,all,count,0,6526,rule=greater_or_equal,tie->yes never triggers
+3_tie_rule,near_tie_yesrate,within_1bps,yesrate,0.5425,553,binom_p=0.025,non-monotone; within_0.5bps=0.506
+3_tie_rule,near_tie_yesrate,within_0.1bps,yesrate,0.4884,43,,consistent with mild bull drift not tie rule
+3_edge_cases,window_duration,all,ne_900s_count,0,6534,,no early close/extension ever
+3_edge_cases,outage_20260730,6_markets,vol0_settled_correctly,1.0,6,rule_holds,untradeable not mis-settled
+3_edge_cases,maintenance_gaps,thursdays,count,10,,~150min_each,no markets listed; nothing settles across

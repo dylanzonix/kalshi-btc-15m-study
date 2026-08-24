@@ -1,0 +1,18 @@
+metric,value,note
+vol_input_best_window,rv15m,best single predictor of implied sigma (R2=0.676 log-log)
+vol_scale_k,1.07,implied_sigma = k * trailing_15m_realized_vol
+averaging_a_seconds,52.4,effvar=sigma^2*(tau-a); a=0 naive point-terminal a~40 full 60s-TWAP
+averaging_a_theory,40,theoretical time-removed for a 60s trailing-average settlement
+termstruct_fit_R2,0.994,effvar linear in tau across 15 tau-bins
+moneyness_form,log,ln(spot/K); absolute gives near-identical fit
+map_family,gaussian_Phi,p=Phi(ln(S/K)/(sigma*sqrt(tau-a)))
+conditional_cells_tested,28,pre-registered grid
+BH_survivors,1,price(0.10-0.25] YES band overpriced -4.37c t=-4.05
+survivor_is,flagship_FLB,same 11-17c longshot band as P3
+tradeable_T10_sellYES_net,+2.33,c/ct t=2.10 not multiplicity-robust last week -8.66c
+tradeable_T5_sellYES_net,-3.20,c/ct t=-2.21 sign flips (endgame adverse selection)
+tradeable_T3_sellYES_net,-6.14,c/ct t=-3.78 strongly negative
+mid_calibration_trend,+0.529,c/week toward zero; last week flipped +6.6c (decay confirmed)
+fat_tail_edge,none,deep tails 5-10c/90-95c calibrated t<1.1
+volregime_edge,none,rv15m quintiles and volsig quintiles all calibrated
+timeofday_weekend_edge,none,all cells calibrated

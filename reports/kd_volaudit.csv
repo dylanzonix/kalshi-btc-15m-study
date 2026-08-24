@@ -1,0 +1,36 @@
+section,metric,value,note
+recon,tape_vs_reported_volume_exact_markets,6431/6431,sum(count)==reported volume to the cent; corpus re-verified
+recon,block_trades,0,"of 127,423,354 prints"
+recon,median_market_volume_contracts,1405017,~$1.4M notional/mkt
+recon,median_peak_open_interest_contracts,407813,from candle max OI
+recon,median_volume_over_peakOI,3.38,turnover; p10 2.25 p90 5.26 -> NOT wash churn
+oi_consistency,market_minutes_tested,90714,
+oi_consistency,minutes_with_absdOI_gt_volume,0,max excess 3.6e-11 = float noise; OI fully consistent w/ volume
+oi_consistency,median_absdOI_over_volume,0.297,"~30% of each minute's vol is net-new OI, 70% offsetting"
+sizes,frac_prints_integer,0.392,
+sizes,volfrac_multiple_of_10,0.327,round-number clustering (retail+MM round lots)
+sizes,volfrac_multiple_of_100,0.243,
+sizes,dust_prints_le_0.1_contracts,9258166,"7.27% of prints, 0.0023% of volume = fill fragmentation residue"
+sizes,exact_0.01_contract_prints,7376312,5.79% of all prints; symmetric across sides/zones
+cadence,CV_interarrival_gap,3.22,bursty/overdispersed = NOT robotic wash cadence
+cadence,frac_simultaneous_prints_same_ms,0.453,one taker sweep hitting many maker levels
+wash,frac_consec_same_size,0.0326,400-mkt sample
+wash,frac_consec_same_size_opposite_side,0.00177,classic wash pattern = negligible
+aggr,n_aggressor_clips,69800970,from 127.4M prints; 1.83 prints/clip
+aggr,median_clip_contracts,22.6,real trading-decision size
+aggr,p99_clip_contracts,1924,
+aggr,volfrac_clips_100_to_10k,0.817,bulk of volume is genuine 100-10k lots
+capacity,touch_depth_median_contracts_per_side,2752,buy-YES side; sell-YES 2760
+capacity,touch_depth_p10_contracts,80,book can be thin
+capacity,two_sided_touch_depth_median_min_side,998,binding capacity at touch
+capacity,contracts_to_move_ask_1c_median,7238,
+capacity,contracts_to_move_ask_2c_median,11765,
+capacity,contracts_to_move_ask_5c_median,23647,
+capacity,spread_one_tick_or_less_frac,0.9,median spread 1c; mean 0.82c
+resiliency,n_sweeps_detected,3584,">50% touch drop, pre-depth>500, 95 mkts"
+resiliency,median_depth_recovery_1step_~10s,0.58,58% of pre-sweep depth back in ~10s
+resiliency,frac_fully_recovered_1step,0.29,
+resiliency,median_mid_move_across_sweep_cents,2.0,a real sweep DOES move price ~2c
+dlp_retail,taker_YES_share,0.5088,retail taker flow ~balanced -> DLP is spread-capturer not accumulator
+dlp_retail,disclosed_provider_count,1,"single DLP, MMA, terminates 2026-08-31 (kb-ecology)"
+dlp_retail,passive_side_edge_c_per_ct,0.187,"kb-ecology ratio estimator, decaying"

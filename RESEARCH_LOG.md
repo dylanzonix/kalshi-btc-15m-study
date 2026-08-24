@@ -1,0 +1,39 @@
+# Research ledger
+
+Every hypothesis gets a row. Verdicts: ALIVE (survived so far, promote), DEAD
+(killed with numbers, do not revisit without new data), BLOCKED (needs access/
+data we don't have — note exactly what), OPEN (not yet tested).
+
+| # | Hypothesis | Verdict | Evidence | File |
+|---|-----------|---------|----------|------|
+| 1 | Small-perp funding carry is a persistent harvestable pocket | ALIVE (hedge problem open) | +1.6%/mo walk-forward upper bound, 8mo; 125 symbols >$10k/yr | reports/carry_scan.csv, reports/carry_portfolio.csv |
+| 2 | Liquidation cascades on majors continue/revert tradeably at 5-60min | DEAD | pooled -1.9bps@5m vs 14bps costs, n=2062 | reports/cascade_study.csv |
+| 3 | Hyperliquid universe has its own carry pocket field | ALIVE | 11 HL pockets >$10k/yr, 8 hedgeable same-venue via HL spot (~$172k/yr total; HYPE ~$114k); XMR1 backing unverified | findings/hl_carry_scan.md |
+| 4 | Cross-venue funding spreads (Binance vs HL) allow perp-vs-perp neutral carry | ALIVE | HL>Binance funding on 33/39 coins; 4.5%/yr net OOS; ~$22k/yr at $500k book | findings/xvenue_funding.md |
+| 5 | Time-of-day/funding-timestamp seasonality on majors is tradeable | DEAD | no calendar/funding-time effect clears 14bps with split-half consistency; weekend vol -26% (sizing fact only) | findings/seasonality.md |
+| 6 | New perp listings have exploitable first-days patterns | MIXED | 74% of 100 listings down after 30d (median -30%) but hedged short t≈0-1.3 with -100..-390% tails | findings/new_listings.md |
+| 7 | BTC 1m moves lead alt next-1m moves after costs | DEAD | predictive corr ≤0.02, ~1.4bps gross vs 14bps costs | findings/leadlag.md |
+| 8 | Naive momentum/mean-reversion baselines on majors are dead after costs (calibration) | DEAD (calibration passed) | all 14 naive combos net-negative; harness leaks nothing | findings/naive_baselines.md |
+| 9 | Kalshi/Polymarket/Deribit data access from this box; cross-market crypto binary mispricing | DEAD (taker) | Kalshi 15M well-calibrated OOS (Brier .185), taker policy -0.8..-2.7c/ct at all margins; Polymarket 5m sharp too (tape-verified -$586/$11.9k); maker-side open | findings/kalshi-backtest.md |
+| 10 | Cascade edge exists at seconds-scale (needs tick data) | DEAD | Bybit tick study: sharp moves ~75% complete at trigger, drift <0.6bps gross vs 4bps maker; no colo, no trade — and no Tardis needed to know it | findings/bybit-tick.md |
+| 11 | Own order-book recorder running (HL + whatever else reachable) | DONE | HL recorder live: allmids/l2book/fundings, ~3.7MB/h, 0 errors; wave2 extending to Deribit/OKX/Kalshi/Polymarket | findings/recorder.md |
+| 12 | HL single-venue carry basket is executable end-to-end (spot-hedged, walk-forward) | ALIVE (small) | +14.2%/yr net taker, 5/5 OOS months positive, BTC beta ~0; capacity ~$60-70k/yr, ~95% HYPE; n=5 months | findings/hl-basket.md |
+| 13 | DVOL vol risk premium: selling short-dated BTC vol is structurally paid | MIXED | +9.2 vol pts 2021-26 (NW-t 5.9) but +4 ns in 2025-26, ~0 in calm regimes; sell-only-when-DVOL>55; mild support for selling wide Kalshi binaries | findings/dvol-vrp.md |
+| 14 | HL spot pairs for the 8 pockets have real depth; wrapped-asset backing (XMR1 etc) is sound | MIXED | depth fine everywhere (worst 55bps full-size slip); XMR1 = pseudonymous custodian IOU w/ paused redemptions — XMR pocket KILLED; Unit tokens = MPC custody no PoR | findings/hl-depth-audit.md |
+| 15 | HYPE standalone carry (95% of basket capacity) survives measured execution costs | ALIVE | ~$45-52k/yr at $600k max (7.4% on notional), funding survives drawdowns, basis drift +0.14%; leverage cap 2x (worst 4h rally +18.7%); exit triggers defined | findings/hype-deep.md |
+| 16 | Live paper-tracker extends HL-basket OOS in real time | DONE (live) | daemon running: $50k top-5 + $200k HYPE-only simulated books, l2Book VWAP fills, funding accruing, scoreboard in data/paper/STATUS.md | findings/paper-tracker.md |
+| 17 | Unit guardian reserves verifiable on-chain; XMR1 peg alarm as custodian-stress monitor | ALIVE | DIY PoR: all 6 Unit tokens 99.94-100.56% backed ($733M); custody quality + XMR1 remain unverifiable; peg monitor live | findings/unit-por.md |
+| 18 | Kalshi maker-side favorite-longshot harvest clears 0 fees + queue reality | ALIVE (deployment-gated) | +3.0c/ct gross maker ladder 11-17c, cancel T-4min (t=2.0, both halves +); ~$67k/mo point est at 13% queue share, WIDE CI; gate: real depth/queue measurement | findings/kalshi-flb-maker.md |
+| 19 | Kraken futures = deep US-legal perp leg; end-to-end US-executable carry pairs exist | DEAD | Kraken Futures bars US retail (US product = small Bitnomial suite); 3/19 basket coins, ~$290/yr capacity; HL-KF spread inside fees; $17k US-lane cap stands | findings/kraken-futures.md |
+| 20 | Hedgeability: US-legal spot caps Binance basket at ~$77k/yr upper bound (thin); full size needs restricted venues | MIXED | 49/51 hedgeable somewhere; 0/10 top coins pass 5x-vol on US-legal | findings/hedge-venues.md |
+| 21 | Off-Binance funding pockets: 203 across 6 venues; US-accessible spread lane ~$17k/yr; equity-perp class on Gate/MEXC only | MIXED (revised down) | COTI audit: 14/20 top restricted spreads are window artifacts; lane honest estimate $27-90k/yr not $363k | findings/coti-anatomy.md |
+| 22 | ETH vol risk premium wider than BTC's | DEAD (hypothesis rejected) | ETH VRP smaller (-3.1pts paired, NW-t -2.3), negative 2025; only ETHDVOL>95 regime pays (+23pts); BTC dominates for binary-selling | findings/eth-vrp.md |
+| 23 | Equity-perp class: unhedgeable => persistently rich funding | MIXED (theory fails) | richness = one-sided retail flow not borrow cost; Gate +0.01%/interval floor is mechanical; self-referential settlement indices found; US-accessible $0 | findings/equity-perps.md |
+| 24 | COTI 199%/yr cross-venue spread is real | DEAD | aligned spread -0.01%/yr; funding compensates broken spot peg during V1->V2 migration; perp-vs-perp unharvestable | findings/coti-anatomy.md |
+| 25 | Kalshi vs Polymarket NON-crypto cross-book arb (verify contract equivalence first) | DEAD | 448 matched templates -> only ~20 families/380 pairs truly identical (~2% of candidates; traps: different weather stations, RCP-vs-SilverBulletin, touch-vs-settle WTI); 47 standing sum<\$1 = \$5.6k one-shot but \$0.16 clears T-bill hurdle (2028 lockups); 198 historical >2c MLB minutes = in-game 1-min snapshot artifacts; both venues now charge taker fee rate*p*(1-p) => 3-4c structural floor | findings/event-arb.md |
+| 25 | Kalshi-Polymarket non-crypto cross-book arb | DEAD | ~2% of matches are identical contracts; fees floor locks at 3-4c; venues tightly coupled; MLB dislocations = snapshot mirage | findings/event-arb.md |
+| 26 | Token migration/delist funding events harvestable | DEAD | n=86: terminal funding big but far leg dies same hour; borrow pulled at announcement; no US config | findings/migration-events.md |
+| 27 | Mid-tail cross-venue spreads survive alignment | MIXED | 72/162 survive but lane total $103k/yr confirmed: $72k restricted / $31k gray / $0.2k US — lane closed for us | findings/midtail-audit.md |
+| 28 | FLB maker edge generalizes to alt 15M series | DEAD | flow anatomy replicates but books 20-100x thinner; adds -$2k..+$1k/mo vs BTC +$49k; joint tail: all 5 ladders lose together (worst window -$6.4k at S=250) | findings/flb-multicoin.md |
+| 29 | Longshot overpricing is Kalshi-wide | MIXED (in progress) | MLB endgame FLB real (-6.3c/ct t=-5.8) but maker fees now ON for all high-vol non-crypto series; crypto binaries among last maker-free books — exchange adds fees where makers profit | findings/flb-crossseries.md |
+| 30 | HL richness mechanism + durability | ALIVE | 10.95%/yr interest floor binds 60% of coin-hours; zero compression in 11mo (t=-0.34), widening vs Kraken; expect 9-11%/yr survives 12mo; kill-switches named | findings/hl-richness.md |

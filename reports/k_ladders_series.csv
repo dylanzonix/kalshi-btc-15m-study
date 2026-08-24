@@ -1,0 +1,83 @@
+series_ticker,title,category,frequency,fee_type,fee_multiplier,settlement_sources,tags,n_settled,settled_truncated,first_close,last_close,settled_volume_contracts,n_open
+BITCOINMAXY,Bitcoin min/max,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTC,Bitcoin range,Crypto,daily,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCATH,BTC ATH,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCD,Bitcoin price Above/below,Crypto,daily,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCD-B,Above/below,Crypto,daily,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCETHATH,BTC vs. ETH ATH,Crypto,custom,quadratic,1,CF Benchmarks;CF Benchmarks,BTC;ETH,0,False,,,0.0,0
+BTCETHRETURN,BTC vs. ETH performance,Crypto,custom,quadratic,1,CF Benchmarks;CF Benchmarks,BTC;ETH,0,False,,,0.0,0
+BTCMAX100,When will bitcoin hit 100k?,Crypto,annual,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCMAXM,How high will Bitcoin get this month?,Crypto,monthly,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCMAXY,How high will Bitcoin get this year?,Crypto,annual,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCMINMAXY,Bitcoin min/max,Crypto,annual,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+BTCMINY,How low will Bitcoin fall this year?,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBITCOIN25,Bitcoin 25 world record,Crypto,custom,quadratic,1,Reuters;The New York Times;The Wall Street Journal,,0,False,,,0.0,0
+KXBITCOINMAXY,Bitcoin min/max,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTC,Bitcoin range,Crypto,hourly,quadratic,1,CF Benchmarks,Hourly;BTC,12000,True,2026-08-21T07:00:00Z,2026-08-24T00:00:00Z,3211547.79,318
+KXBTC100,BTC hitting $100k,Crypto,custom,quadratic,1,CF Benchmarks,,0,False,,,0.0,0
+KXBTC15M,Bitcoin price up down,Crypto,fifteen_min,quadratic,1,CF Benchmarks,BTC;15 min;15 Min Markets,6440,False,2026-06-17T00:00:00Z,2026-08-24T01:00:00Z,9507085950.83,1
+KXBTC2025100,Will Bitcoin reach 100k again this year? ,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTC2026200,Will Bitcoin hit 200k in 2026? ,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,1
+KXBTC2026250,Will Bitcoin hit 250k in 2026? ,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,1
+KXBTC25ATTEND,BTC 2025,Politics,one_off,quadratic,1,USA Today;ABC;Fox News;MSNBC;The Wall Street Journal;Semafor;The Information;CBS;Vogue;Axios;CNN;Reuters;Billboard;The New York Times;The Washington Post;the Associated Press;Politico,,0,False,,,0.0,0
+KXBTC50VS100,Will BTC fall below 50k before hitting 100k?,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,1
+KXBTC60VS100,Will BTC fall below 60k before hitting 100k?,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTC75VS100,Will BTC fall below 75k before hitting 100k?,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCATH,BTC ATH,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCD,Bitcoin price Above/below,Crypto,hourly,quadratic,1,CF Benchmarks,Hourly;BTC,12000,True,2026-08-21T07:00:00Z,2026-08-24T00:00:00Z,138247486.49,318
+KXBTCD-B,Bitcoin on election day,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCDOM,BTC dominance ending,Crypto,custom,quadratic,1,CoinMarketCap,,0,False,,,0.0,0
+KXBTCE,Election day BTC,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCETHATH,BTC vs. ETH ATH,Crypto,custom,quadratic,1,CF Benchmarks;CF Benchmarks,BTC;ETH,0,False,,,0.0,0
+KXBTCETHRETURN,BTC vs. ETH performance,Crypto,custom,quadratic,1,CF Benchmarks;CF Benchmarks,BTC;ETH,0,False,,,0.0,0
+KXBTCEU,Election day up BTC,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCHALF,BTC halving,Crypto,custom,quadratic,1,The New York Times,,0,False,,,0.0,4
+KXBTCMAX100,When will bitcoin hit 100k?,Crypto,annual,quadratic,1,CF Benchmarks,BTC,1,False,2026-07-01T15:46:37Z,2026-07-01T15:46:37Z,3416373.35,5
+KXBTCMAX100INAUG,Will Bitcoin hit 100k before Trump Inauguration?,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMAX125,When will bitcoin hit 125k?,Crypto,custom,quadratic_with_maker_fees,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMAX150,When will bitcoin hit 150k?,Crypto,custom,quadratic_with_maker_fees,1,CF Benchmarks,BTC,2,False,2026-07-01T03:59:00Z,2026-08-01T03:59:00Z,1314021.99,2
+KXBTCMAXD,BTC max daily,Crypto,daily,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMAXM,How high will Bitcoin get this month?,Crypto,monthly,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMAXMON,Bitcoin monthly one touch,Crypto,monthly,quadratic,1,CF Benchmarks,BTC,22,False,2026-07-01T03:59:59Z,2026-08-21T15:04:49Z,9191244.89,22
+KXBTCMAXQ,BTC Max Quarterly,Crypto,custom,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMAXW,How high will Bitcoin get this week?,Crypto,weekly,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMAXY,How high will Bitcoin get this year?,Crypto,annual,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,7
+KXBTCMENTIONULBRICHT,Ross,Mentions,custom,quadratic,1,ABC;Axios;CBS;CNN;Fox News;MSNBC;The Wall Street Journal;The Washington Post,,0,False,,,0.0,0
+KXBTCMENTIONVANCE,Vance,Mentions,custom,quadratic,1,ABC;Axios;CBS;CNN;Fox News;MSNBC;The Wall Street Journal;The Washington Post,Politicians,0,False,,,0.0,0
+KXBTCMINMAXY,Bitcoin min/max,Crypto,annual,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBTCMINMON,BTC one touch minimum,Crypto,monthly,quadratic,1,CF Benchmarks,BTC,11,False,2026-07-01T03:59:59Z,2026-08-01T03:59:59Z,2668341.88,8
+KXBTCMINY,How low will Bitcoin fall this year?,Crypto,annual,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,4
+KXBTCPRICE,will Bitcoin hit price target by date,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,8,False,2026-08-21T04:54:27Z,2026-08-21T04:54:27Z,58135.7,0
+KXBTCQ,What will BTC's price be end of Q2 2026?,Crypto,custom,quadratic,1,CF Benchmarks,Hourly,0,False,,,0.0,0
+KXBTCRESERVE,Bitcoin Reserve,Politics,one_off,quadratic,1,The New York Times;White House,BTC;Trump,0,False,,,0.0,1
+KXBTCRESERVECOUNTRY,# of countries with Bitcoin reserves,Crypto,custom,quadratic,1,ABC;Axios;CBS;CNN;Fox News;MSNBC;Politico;Reuters;Semafor;the Associated Press;The Information;The New York Times;The Wall Street Journal;The Washington Post,,0,False,,,0.0,0
+KXBTCRESERVESTATES,BTC state reserves,Politics,custom,quadratic,1,ABC;AP;Bloomberg;CNN;Fox News;MSNBC;NBC;Semafor;The New York Times;The Wall Street Journal;The Washington Post,,0,False,,,0.0,0
+KXBTCVSETH,BTC vs. ETH,Crypto,weekly,quadratic,1,: CF Benchmarks Real-Time Index for the relevant asset,,0,False,,,0.0,0
+KXBTCVSGOLD,BTC vs Gold,Financials,custom,quadratic,1,CoinGecko;Financial Times;Yahoo Finance;MarketWatch;CoinDesk;CNBC;CF Benchmarks;Bloomberg Terminal;The Wall Street Journal;Coinbase;Reuters;Bloomberg News,Match Ups;Markets,0,False,,,0.0,1
+KXBTCVSHYPE,BTC vs. HYPE,Crypto,weekly,quadratic,1,: CF Benchmarks Real-Time Index for the relevant asset,,0,False,,,0.0,0
+KXBTCVSSOL,BTC vs. SOL,Crypto,weekly,quadratic,1,: CF Benchmarks Real-Time Index for the relevant asset,Head to Heads,0,False,,,0.0,0
+KXBTCY,BTC price range EOY,Crypto,annual,quadratic,0,CF Benchmarks,BTC,0,False,,,0.0,28
+KXBTCYEAR,BTC Reach price by year,Crypto,one_off,quadratic,1,CF Benchmarks,BTC,0,False,,,0.0,0
+KXBUYBTC,Buy BTC,Politics,custom,quadratic,1,White House;Library of Congress,Congress,0,False,,,0.0,0
+KXCHINAUNBANBTC,Will China unban Bitcoin?,Politics,one_off,quadratic,1,The Washington Post;Deutsche Welle;Financial Times;France 24 English;The Guardian;NBC News;The Times of India;Fox News;CBS News;ABC News;The Wall Street Journal;NHK World-Japan;CNN;The New York Times;BBC News;The Globe and Mail;Al Jazeera English;the Associated Press;Reuters;The South China Morning Post;Politico;Channel NewsAsia;Bloomberg News,International,0,False,,,0.0,4
+KXCOUNTRYBTC,Country buying BTC,Crypto,custom,quadratic,1,Bloomberg,,0,False,,,0.0,0
+KXDJBTC,Trump Media buys,Crypto,custom,quadratic,1,ABC;AP;Axios;Bloomberg;CBS;CNN;MSNBC;NBC;Reuters;The Information;The New York Times;The Wall Street Journal;The Washington Post,SOL,0,False,,,0.0,0
+KXDJTBTC,Trump Media buys,Crypto,custom,quadratic,1,ABC;AP;Axios;Bloomberg;CBS;CNN;MSNBC;NBC;Reuters;The Information;The New York Times;The Wall Street Journal;The Washington Post,SOL,0,False,,,0.0,0
+KXELONPOSTBTC,Elon Bitcoin,World,one_off,quadratic,1,Truth Social;X,,0,False,,,0.0,0
+KXELSALVADORBTC,El Salvador bitcoin,Crypto,custom,quadratic,1,Associated Press;Axios;Bitcoin Magazine;Bloomberg Bitcoin Price Index;Bloomberg News;CNBC;CoinDesk;CoinGecko;CoinMarketCap;Decrypt;Financial Times;Office of the President of El Salvador;Reuters;The Block;the Central Reserve Bank of El Salvador;the Ministry of Finance of El Salvador;The Wall Street Journal,,0,False,,,0.0,0
+KXFIRSTGTABTC,"Will GTA 6 come out before bitcoin goes below $100,000?",Social,one_off,quadratic,1,The Washington Post;Polygon;Science;TMZ;VentureBeat;TechCrunch;The Information;CNET;The White House;ABC;The Athletic;Nature;Sports Illustrated;Wired;The Verge;Entertainment Weekly;Variety;Fox News;Kotaku;NBC;The Hollywood Reporter;GameSpot;Rolling Stone;IGN;Ars Technica;Axios;Engadget;The Wall Street Journal;ESPN;CNN;The New York Times;BBC News;Semafor;MSNBC;the Associated Press;CBS;Reuters;Politico;Sky News;Bloomberg News,,0,False,,,0.0,0
+KXGRAMBTCA,Best Traditional Country Album,Entertainment,one_off,quadratic,1,Recording Academy,Awards;Grammys,0,False,,,0.0,0
+KXHARDFORKBTC,BTC hard fork,Crypto,custom,quadratic,1,Blockchain;major blockchain explorers for cryptocurrency (including but not limited to Blockchair;official development team or foundation of cryptocurrency;official GitHub repository of cryptocurrency,,0,False,,,0.0,0
+KXINXVSBTC,Will the S&P 500 outperform gold this year?,Financials,annual,quadratic,1,"For example, Google Finance",Match Ups;Indices;Markets,0,False,,,0.0,2
+KXMAG7BTC,Mag 7 BTC,Crypto,custom,quadratic,1,Alphabet;Amazon;Apple;Meta;Microsoft;Nvidia;Tesla,,0,False,,,0.0,0
+KXMICROS,MicroStrategy Bitcoin,Politics,custom,quadratic,1,MicroStrategy,,0,False,,,0.0,0
+KXMSTRBTCCOUNT,MicroStrategy BTC count,Companies,custom,quadratic,1,MicroStrategy,,0,False,,,0.0,0
+KXMSTRSELL,Will MicroStrategy sell any Bitcoin before date,Economics,one_off,quadratic,1,Semafor;ABC;Bloomberg;NBC;The Washington Post;Associated Press;The Wall Street Journal;Fox News;Reuters;The Information;Politico;Axios;MSNBC;CNN;the New York Times;CBS,Growth,0,False,,,0.0,0
+KXPRCBTC,Bitcoin legalization in PRC,Crypto,custom,quadratic,1,Bloomberg,,0,False,,,0.0,0
+KXSATOSHIBTCYEAR,Satoshi move bitcoin by year? ,Crypto,one_off,quadratic,1,Satoshi Index,,0,False,,,0.0,1
+KXSNSBTC,Steak n' Shake Bitcoin,Crypto,custom,quadratic,1,ABC;Axios;CBS;CNN;Fox News;MSNBC;Politico;Reuters;Semafor;the Associated Press;The Information;The New York Times;The Wall Street Journal;The Washington Post,,0,False,,,0.0,0
+KXSP500BTCPURCHASE,SP500 bitcoin purchase,Companies,custom,quadratic,1,company's official website;company's verified social media accounts;in hierarchical order;statements by company leadership,,0,False,,,0.0,0
+KXTEXASBTC,Texas BTC reserve,Politics,custom,quadratic,1,The New York Times,,0,False,,,0.0,0
+KXTREASBUYBTC,Will the Treasury announce a completed Bitcoin purchase?,Politics,one_off,quadratic,1,the Federal Register;the U.S. Department of the Treasury,BTC;Trump,0,False,,,0.0,2
+KXTRUFBPPI,Truflation Bitcoin Purchasing Power Index,Economics,daily,quadratic,1,Truflation Bitcoin Purchasing Power Index,Econ Daily,0,False,,,0.0,0
+KXUSMINE,US mining Bitcoin,Politics,custom,quadratic,1,ABC;Axios;CBS;CNN;Fox News;MSNBC;Politico;Reuters;Semafor;the Associated Press;the Executive Branch;The Information;The New York Times;the United States Congress;The Wall Street Journal;The Washington Post,Trump,0,False,,,0.0,1

@@ -1,0 +1,33 @@
+section,metric,value
+identity_a_verify,dominance_settled_pairs_clean,292082/292082 (0 exceptions)
+identity_a_verify,same_BRTI_print_15m_vs_KXBTCD,1593/1593 exact
+identity_b_verify,1{floor<S<=cap}==KXBTCD(floor)-KXBTCD(cap),288840/288840 exact
+identity_b_verify,matches_official_result,288840/288840
+identity_b_trade,KXBTC_bucket_zero_volume_frac,0.927
+identity_b_trade,KXBTC_bucket_median_volume,0
+identity_b_trade,KXBTC_two_sided_close_quotes,0/292028 -> UNTRADEABLE/UNSCANNABLE
+identity_a_minutescan,window_hours,1592
+identity_a_minutescan,gross_crossings,394
+identity_a_minutescan,net_positive_minute_cells,128
+identity_a_minutescan,distinct_episodes,104
+identity_a_minutescan,episodes_per_day,1.57
+identity_a_minutescan,ladder_leg_stale_s_on_net+,0.0
+identity_a_minutescan,episode_net_c_median,0.47
+identity_a_minutescan,episode_net_c_mean,0.91
+identity_a_minutescan,episode_net_c_max,10.04
+identity_a_minutescan,monthly_usd_depth300,129
+identity_a_minutescan,monthly_usd_depth1000,431
+identity_a_minutescan,monthly_usd_depth1700,733
+identity_a_hires,window_hours,15.2
+identity_a_hires,net_positive_snapshots,175
+identity_a_hires,episodes,39
+identity_a_hires,ladder_leg_stale_s_median,50.7 (0% fresh) -> UNCERTIFIABLE
+identity_a_hires,monthly_usd_extrapolated_UPPERBOUND,40777
+depth,KXBTCD_ATM_TOB_median_ct,989
+depth,KXBTCD_ATM_TOB_IQR,369-1722
+depth,KXBTC15M_TOB_median_ct,2900
+depth,binding_leg_is_ladder_frac,0.72
+legrisk,ladder_next_update_gap_s_median,15.8
+legrisk,ladder_crossing_price_held_+5s,84%
+legrisk,ladder_crossing_price_held_+10s,69%
+legrisk,15m_leg_persists_or_widens_6s,yes (median move favorable)
