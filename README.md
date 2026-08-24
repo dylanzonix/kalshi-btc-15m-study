@@ -1,5 +1,41 @@
 # Kalshi BTC 15-minute market: an efficiency study
 
+## TL;DR
+
+I got fascinated by Kalshi's BTC 15-minute market — a binary option on Bitcoin
+that opens and settles every quarter hour, 96 times a day — and spent a week
+attacking it from every angle I could think of, looking for an edge.
+
+**There isn't one.** Roughly thirty hypotheses, all dead:
+
+| | |
+|---|---|
+| Prediction (8 model families, 118 features, walk-forward) | can't beat the quoted mid |
+| Calibration | 2.8c→2.8%, 52c→51%, 97.2c→97.1% |
+| Momentum in the binary's own price | autocorrelation −0.0006 |
+| Arbitrage across the strike ladder | 13 crossable violations in 3.64M cells |
+| Fee-wing strategies | 0 of 48 cells survive multiplicity correction |
+| The one that looked alive (+3.0c/ct) | −$82/market on the full panel |
+
+The market is efficient because a single subsidised market maker quotes it
+continuously at a one-tick spread, the fee (`0.07·P·(1−P)` per contract) is
+larger than every effect measured, and real depth is ~500x below headline
+volume.
+
+**The personal footnote:** while doing this I ended up in the **top 5% by P&L
+in crypto** on the platform. Then I ran my own methodology on my own trades:
+34 positions, 41% hit rate against 35% average implied odds, and a Monte Carlo
+over the exact bet sizes put my result at roughly a **1-in-5 outcome** —
+dominated by two large bets that happened to land. That's variance, not skill,
+and the same analysis said the expected value of continuing was negative. So I
+withdrew and stopped. The repo is what I have instead of a trading strategy.
+
+Two findings in here were **retracted** after later data overturned them. Both
+are left intact with corrections on top, because the retractions are the most
+useful part.
+
+---
+
 Kalshi lists a binary option on Bitcoin's price every 15 minutes, roughly 96 per
 day. It settles on CF Benchmarks' BRTI index — specifically the arithmetic mean
 of the 60 one-second prints in the final minute before close.
@@ -145,6 +181,32 @@ RESEARCH_LOG.md, KALSHI_ANGLES.md   the hypothesis ledgers
 
 Data is not included — it is ~11GB and reconstructible from public endpoints
 with the pull scripts in `research/`.
+
+## Things that were fun to find
+
+- **A market priced at 99.9c with one minute left settled at zero.** BTC was
+  drifting down through the strike as the 60-second averaging window closed;
+  final settlement missed by **$9.22 on a $62,154 strike** — 1.5 basis points.
+  It happened once in 2,257 markets that reached 99c+ inside the final minute.
+  A single-venue price proxy said the average was *above* the strike; the
+  official composite index said below. In the photo-finish zone those are
+  genuinely different random variables, which is why a 99.9c quote there is
+  lying about its own certainty.
+- **The market maker's pricing model is recoverable.** Fitting quotes across
+  102,777 market-minutes: Gaussian on log-moneyness, sigma = 1.07x trailing
+  15-minute realized vol, effective time tau − 52s. R² = 0.994. The 52-second
+  offset means it explicitly prices the 60-second settlement average rather
+  than the terminal price — the counterparty is doing the mechanics correctly.
+- **Buying 90c favourites showed +2.70c/contract (t=2.00) and survived
+  day-clustering.** Buying the mirror — down-favourites — showed −2.76c. BTC
+  had risen 17.3% over the sample. The "edge" was the drift wearing a costume.
+- **The documented retention wall isn't real.** The live endpoints expose ~70
+  days; an undocumented historical endpoint family returns 257 days and 18,062
+  markets. Tripling the sample is what killed the one surviving strategy.
+- **Even a crystal ball doesn't help.** Betting with *perfect foresight* of
+  BTC's next-24h direction yields +1.4 percentage points of edge — and still
+  loses money after the fee. Daily drift spread across 96 markets is ~0.24bp
+  per window against 15-25bp of noise.
 
 ## Scope and limits
 
