@@ -22,13 +22,15 @@ continuously at a one-tick spread, the fee (`0.07·P·(1−P)` per contract) is
 larger than every effect measured, and real depth is ~500x below headline
 volume.
 
-**The personal footnote:** while doing this I ended up in the **top 5% by P&L
-in crypto** on the platform. Then I ran my own methodology on my own trades:
-34 positions, 41% hit rate against 35% average implied odds, and a Monte Carlo
-over the exact bet sizes put my result at roughly a **1-in-5 outcome** —
-dominated by two large bets that happened to land. That's variance, not skill,
-and the same analysis said the expected value of continuing was negative. So I
-withdrew and stopped. The repo is what I have instead of a trading strategy.
+**The personal footnote:** while doing this I ended up **top 5% by P&L in
+crypto** on the platform, up about $11,000. Then I ran the same methodology on
+my own trades: 34 positions, 41% hit rate against 35% average implied odds, and
+a Monte Carlo over my exact bet sizes put the result at roughly a **1-in-5
+outcome**, dominated by two large positions that happened to land. Variance,
+not skill — and by the repo's own numbers the expected value of continuing was
+negative. So I withdrew the $11k and stopped, and I won't put money back into
+this market unless I find an edge that survives the standard everything else in
+here was held to. This repo is what I have instead of a trading strategy.
 
 Two findings in here were **retracted** after later data overturned them. Both
 are left intact with corrections on top, because the retractions are the most
